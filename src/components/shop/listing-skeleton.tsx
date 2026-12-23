@@ -1,3 +1,0 @@
-export default function ListingSkeleton() {
-  return <div aria-hidden="true"><div className="lg:grid lg:min-h-[min(38rem,62svh)] lg:grid-cols-[1fr_1.15fr]"><div className="shimmer aspect-[5/4] lg:order-2 lg:aspect-auto" /><div className="flex items-end px-5 py-10 md:px-10 xl:px-14"><div className="shimmer h-20 w-3/4" /></div></div><div className="wrap mt-32 grid grid-cols-2 gap-x-3 gap-y-11 md:gap-x-5 lg:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i}><div className="shimmer aspect-[4/5]" /><div className="shimmer mt-4 h-7 w-2/3" /><div className="shimmer mt-2 h-3 w-1/3" /></div>)}</div></div>;
-}

@@ -1,3 +1,0 @@
-import { Breadcrumbs } from "./breadcrumbs";
-/** Shared opening for service and legal pages: one large word, one quiet sentence. */
-export const PageHead = ({ title, text, href }: { title: string; text?: string; href: string }) => <div className="bg-beige"><div className="wrap pt-6 pb-10 lg:pt-10 lg:pb-16"><Breadcrumbs items={[{ name: title, href }]} /><div className="grid gap-6 pt-14 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-16 lg:pt-32"><h1 className="text-h1 hyphens-auto lg:text-[clamp(4rem,7vw,8.5rem)]">{title}</h1>{text && <p className="max-w-md text-lg leading-snug lg:pb-3">{text}</p>}</div></div></div>;
