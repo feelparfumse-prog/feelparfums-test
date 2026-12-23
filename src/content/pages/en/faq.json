@@ -1,0 +1,30 @@
+[
+  {
+    "q": "Are the perfumes on this website really for sale?",
+    "a": "No. This is a demonstration shop with fictional brands and products. Nothing is delivered."
+  },
+  {
+    "q": "What is the difference between eau de toilette, eau de parfum and extrait?",
+    "a": "Mainly the concentration of fragrance. Eau de toilette is light and fresh, eau de parfum is fuller and lasts longer, and extrait is the most concentrated and stays close to the skin."
+  },
+  {
+    "q": "How do I choose a scent without smelling it?",
+    "a": "Start with a feeling, such as calm or bold, then look at the heart and base notes. Those are the ones you wear longest. If in doubt, take the smallest bottle."
+  },
+  {
+    "q": "How should I store perfume?",
+    "a": "Somewhere cool and dark, ideally in its box. Light and heat change the scent, so a bathroom is not a good place."
+  },
+  {
+    "q": "How can I pay?",
+    "a": "Once the payment provider is set up, you can choose Bancontact, Visa, Mastercard, PayPal, Apple Pay or Google Pay."
+  },
+  {
+    "q": "Can I return my order?",
+    "a": "Yes. You have {days} days after delivery. The link to withdraw from the contract is at the bottom of every page."
+  },
+  {
+    "q": "Do I need an account?",
+    "a": "No, you can order without one. With an account you can find your orders again."
+  }
+]

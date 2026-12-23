@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- tokens */
+@theme {
+  --color-*: initial;
+  --color-ivory: #f3efe7;
+  --color-beige: #e7e0d4;
+  --color-champagne: #b18b5e;
+  --color-ink: #25231f;
+  --color-charcoal: #3c3932;
+  --color-white: #ffffff;
+  /* Readable companions for the palette: champagne is too light for small text. */
+  --color-bronze: #75684e;
+  --color-stone: #69665d;
+  --color-line: #d6cec1;
+  --color-wine: #8a2f2f;
+  --color-moss: #47603f;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-instrument), Arial, sans-serif;
+
+  --text-xs: 0.8125rem;  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;   --text-sm--line-height: 1.55;
+  --text-base: 1rem;     --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;  --text-lg--line-height: 1.55;
+  --text-title: 1.5rem;  --text-title--line-height: 1.2;
+  --text-h3: clamp(1.625rem, 1.35rem + 1vw, 2.125rem); --text-h3--line-height: 1.12;
+  --text-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);  --text-h2--line-height: 1.02;
+  --text-h1: clamp(2.75rem, 1.7rem + 4.4vw, 5.75rem);  --text-h1--line-height: 0.96;
+
+  --breakpoint-xs: 26rem;
+  --ease-silk: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --radius-*: initial;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 8rem; }
+  body { @apply bg-ivory font-sans text-base text-ink antialiased; }
+  h1, h2, h3, .serif { @apply font-serif font-normal; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-champagne); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-ivory); }
+  button, [role="button"], summary, select, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  dialog { max-width: none; max-height: none; margin: 0; color: inherit; }
+  summary { list-style: none; } summary::-webkit-details-marker { display: none; }
+  body:has(dialog[open]) { overflow: hidden; }
+  input, select, textarea { border-radius: 0; }
+  input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+  .font-serif { font-variant-numeric: lining-nums; }
+}
+
+/* ---------------------------------------------------------------- layout */
+@utility wrap { width: 100%; max-width: 100rem; margin-inline: auto; padding-inline: 1.25rem; @variant md { padding-inline: 2.5rem; } @variant xl { padding-inline: 4rem; } }
+@utility section { padding-block: 5rem; @variant lg { padding-block: 8.5rem; } }
+
+/* ---------------------------------------------------------------- controls */
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.875rem 2rem;
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; text-align: center; line-height: 1.3;
+  border: 1px solid var(--color-ink); background: var(--color-ink); color: var(--color-ivory);
+  transition: background-color 0.35s var(--ease-silk), color 0.35s var(--ease-silk), border-color 0.35s var(--ease-silk);
+  &:hover:not(:disabled) { background: var(--color-charcoal); border-color: var(--color-charcoal); }
+  &:disabled { background: transparent; color: var(--color-stone); border-color: var(--color-line); }
+}
+@utility btn-outline {
+  background: transparent; color: var(--color-ink);
+  &:hover:not(:disabled) { background: var(--color-ink); color: var(--color-ivory); border-color: var(--color-ink); }
+}
+@utility btn-light {
+  background: var(--color-ivory); color: var(--color-ink); border-color: var(--color-ivory);
+  &:hover:not(:disabled) { background: var(--color-champagne); border-color: var(--color-champagne); }
+}
+/* Underline that redraws itself from the left on hover. */
+@utility link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 0.15em; transition: background-size 0.5s var(--ease-silk);
+  @media (hover: hover) { &:hover { animation: redraw 0.7s var(--ease-silk); } }
+}
+@utility link-quiet {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 0.15em; transition: background-size 0.5s var(--ease-silk);
+  &:hover, &[aria-current="page"], &[aria-current="true"] { background-size: 100% 1px; }
+}
+@keyframes redraw { 0% { background-size: 100% 1px; background-position: 100% 100%; } 45% { background-size: 0 1px; background-position: 100% 100%; } 46% { background-size: 0 1px; background-position: 0 100%; } 100% { background-size: 100% 1px; background-position: 0 100%; } }
+@utility icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; position: relative; transition: opacity 0.3s; &:hover { opacity: 0.6; } }
+@utility field {
+  width: 100%; min-height: 3.25rem; padding: 0.75rem 0.875rem; background: var(--color-white); border: 1px solid #a79c8c; font-size: 1rem; line-height: 1.4; transition: border-color 0.25s;
+  &:hover { border-color: var(--color-charcoal); }
+  &:focus { outline: 2px solid var(--color-ink); outline-offset: -1px; border-color: var(--color-ink); }
+  &[aria-invalid="true"] { border-color: var(--color-wine); }
+}
+@utility tick {
+  appearance: none; flex: none; width: 1.25rem; height: 1.25rem; border: 1px solid #857b6d; background: var(--color-white); display: inline-grid; place-items: center; transition: background-color 0.2s;
+  &::after { content: ""; width: 0.6rem; height: 0.32rem; border-left: 1.5px solid var(--color-ivory); border-bottom: 1.5px solid var(--color-ivory); transform: translateY(-1px) rotate(-45deg); opacity: 0; }
+  &:checked { background: var(--color-ink); border-color: var(--color-ink); } &:checked::after { opacity: 1; }
+  &[type="radio"] { border-radius: 50%; } &[type="radio"]::after { width: 0.4rem; height: 0.4rem; border: 0; border-radius: 50%; background: var(--color-ivory); transform: none; }
+  &:disabled { opacity: 0.5; }
+}
+
+/* ---------------------------------------------------------------- dialogs (native <dialog>, opened with showModal) */
+.sheet { position: fixed; inset: 0 0 0 auto; height: 100dvh; width: min(29rem, 100vw); background: var(--color-ivory); transform: translateX(100%); transition: transform 0.55s var(--ease-silk), overlay 0.55s allow-discrete, display 0.55s allow-discrete; }
+.sheet[open] { transform: none; }
+.sheet-left { inset: 0 auto 0 0; transform: translateX(-100%); }
+.sheet-top { inset: 0 0 auto 0; width: 100vw; height: auto; max-height: 100dvh; overflow-y: auto; transform: translateY(-100%); }
+.sheet-bottom { inset: auto 0 0 0; width: 100vw; height: min(92dvh, 52rem); transform: translateY(100%); }
+.sheet::backdrop, .lightbox::backdrop { background: rgb(23 23 23 / 0); transition: background-color 0.55s, overlay 0.55s allow-discrete, display 0.55s allow-discrete; }
+.sheet[open]::backdrop, .lightbox[open]::backdrop { background: rgb(23 23 23 / 0.45); }
+@starting-style { .sheet[open] { transform: translateX(100%); } .sheet-left[open] { transform: translateX(-100%); } .sheet-top[open] { transform: translateY(-100%); } .sheet-bottom[open] { transform: translateY(100%); } .sheet[open]::backdrop { background: rgb(23 23 23 / 0); } }
+
+/* ---------------------------------------------------------------- motion */
+.settle { animation: settle 2.2s var(--ease-silk) both; }
+@keyframes settle { from { transform: scale(1.05); } }
+.fade { animation: fade 0.7s var(--ease-silk) both; }
+@keyframes fade { from { opacity: 0; } }
+/* Slow parallax tied to scrolling. Browsers without scroll timelines simply show a still image. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .drift { animation: drift linear both; animation-timeline: view(); } }
+}
+@keyframes drift { from { transform: scale(1.12) translateY(-3%); } to { transform: scale(1.12) translateY(3%); } }
+.shimmer { background: linear-gradient(100deg, var(--color-beige) 40%, #f0e9de 50%, var(--color-beige) 60%) 0 0 / 220% 100%; animation: shimmer 1.8s linear infinite; }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+.no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------------------------------------------------------------- long-form text */
+.prose { max-width: 42rem; overflow-wrap: break-word;
+  h2 { font-size: var(--text-h3); line-height: 1.15; margin: 3rem 0 0.75rem; }
+  h3 { font-size: 1.375rem; margin: 2rem 0 0.5rem; }
+  p, ul, ol { margin-block: 0.9rem; } ul { list-style: disc; padding-left: 1.25rem; } ol { list-style: decimal; padding-left: 1.25rem; } li { margin-block: 0.35rem; } li::marker { color: var(--color-bronze); }
+  a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; } a:hover { color: var(--color-bronze); }
+  table { width: 100%; font-size: 0.9375rem; border-collapse: collapse; margin-block: 1.5rem; } th { text-align: left; font-weight: 500; } th, td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; hyphens: auto; overflow-wrap: anywhere; }
+  mark { background: #f1e2c4; padding: 0.05em 0.3em; color: inherit; }
+}
+@media print { header, footer, .no-print { display: none !important; } }
+
+
+/* ---------------------------------------------------------------- Feel Parfums signature art direction */
+.luxury-hero { min-height: min(52rem, calc(100svh - 5.5rem)); background: #d7c4aa; }
+.luxury-hero-image { transform-origin: 68% 50%; filter: saturate(.88) contrast(1.025); }
+.luxury-hero-content { background: linear-gradient(90deg, rgb(29 22 16 / .46) 0%, rgb(29 22 16 / .22) 36%, transparent 72%), linear-gradient(0deg, rgb(29 22 16 / .18), transparent 34%); color: #fffaf2; }
+.luxury-hero-content > div { text-shadow: 0 2px 24px rgb(25 18 12 / .18); }
+.luxury-hero-title { max-width: 10ch; letter-spacing: -.045em; text-wrap: pretty; animation: luxury-title-in 1.15s cubic-bezier(.16,1,.3,1) both; }
+.luxury-hero-title::after { content: ""; display: block; width: clamp(3.5rem, 8vw, 7rem); height: 1px; margin-top: clamp(1.2rem, 3vw, 2rem); background: #e8cfaa; transform-origin: left; animation: luxury-rule-in 1s .45s var(--ease-silk) both; }
+.luxury-hero-content p { max-width: 27rem; font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.7; }
+.luxury-hero-content .btn { background: #f7f1e7; color: #201a14; border-color: #f7f1e7; box-shadow: 0 10px 35px rgb(20 14 8 / .12); }
+.luxury-hero-content .btn:hover { background: #d8bd96; border-color: #d8bd96; }
+.luxury-hero-content .link { text-decoration-color: #e8cfaa; text-underline-offset: .45rem; }
+.luxury-reveal { animation: luxury-reveal both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+@keyframes luxury-reveal { from { opacity: .25; transform: translateY(42px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes luxury-title-in { from { opacity: 0; transform: translateY(28px); filter: blur(7px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes luxury-rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.luxury-product-card { isolation: isolate; }
+.luxury-product-card > div:first-child { background: #eee7dc; }
+.luxury-product-image { transition: transform 1.1s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .luxury-product-card:hover .luxury-product-image { transform: scale(1.055); filter: saturate(1.06); }
+  .luxury-product-card:hover h3 { letter-spacing: .005em; }
+  .luxury-product-card h3 { transition: letter-spacing .45s var(--ease-silk); }
+  .luxury-promo img, .luxury-editorial img { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .luxury-promo:hover img, .luxury-editorial:hover img { transform: scale(1.025); }
+}
+.luxury-editorial { overflow: hidden; }
+.luxury-editorial h2 { letter-spacing: -.035em; }
+.luxury-editorial .btn { box-shadow: 0 12px 35px rgb(0 0 0 / .18); }
+.luxury-promo { position: relative; overflow: hidden; }
+.luxury-promo h2 { letter-spacing: -.035em; }
+@media (min-width: 48rem) {
+  .luxury-hero { min-height: clamp(39rem, 66vw, 58rem); }
+  .luxury-hero-content { background: linear-gradient(90deg, rgb(25 18 12 / .5), rgb(25 18 12 / .16) 39%, transparent 68%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luxury-reveal { animation: none; }
+  .luxury-hero-title, .luxury-hero-title::after { animation: none; }
+  .luxury-product-image { transition: none; }
+}
+@supports not (animation-timeline: view()) { .luxury-reveal { animation: fade .8s ease both; } }
+
+
+/* ========================================================================
+   THE PERFUME ATELIER — complete design system
+   ======================================================================== */
+:root {
+  --atelier-paper: #f3efe7;
+  --atelier-stone: #e7e0d4;
+  --atelier-ink: #25231f;
+  --atelier-sage: #85816b;
+  --atelier-brass: #b18b5e;
+  --atelier-line: #d6cec1;
+  --atelier-serif: var(--font-cormorant), Georgia, serif;
+  --atelier-sans: var(--font-instrument), Arial, sans-serif;
+  --atelier-space-1: .5rem;
+  --atelier-space-2: 1rem;
+  --atelier-space-3: 1.5rem;
+  --atelier-space-4: 2rem;
+  --atelier-space-5: clamp(3.5rem, 7vw, 7.5rem);
+  --atelier-ease: cubic-bezier(.22,.7,.2,1);
+}
+
+html { background: var(--atelier-paper); }
+body { background: var(--atelier-paper); color: var(--atelier-ink); font-family: var(--atelier-sans); overflow-x: clip; }
+h1, h2, h3, h4, .serif { font-family: var(--atelier-serif); letter-spacing: -.025em; }
+.wrap { max-width: 108rem; }
+.section { padding-block: clamp(4rem, 8vw, 8.5rem); }
+
+/* Header: quiet gallery masthead, hairline borders and a translucent scroll bar. */
+header.sticky { background: rgb(243 239 231 / .94); border-color: rgb(133 129 107 / .26); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+header.sticky > .wrap { min-height: 4.5rem; }
+header.sticky nav { letter-spacing: .045em; }
+header.sticky nav > ul { padding-bottom: 1rem; text-transform: uppercase; font-size: .68rem; letter-spacing: .13em; }
+header .icon-btn { transition: color .3s var(--atelier-ease), transform .3s var(--atelier-ease); }
+header .icon-btn:hover { color: var(--atelier-brass); transform: translateY(-2px); }
+header button, header a { -webkit-tap-highlight-color: transparent; }
+
+/* Buttons and links have tactile but restrained feedback. */
+.btn { min-height: 3.35rem; padding-inline: 1.65rem; letter-spacing: .13em; font-size: .7rem; transition: transform .35s var(--atelier-ease), background-color .35s, color .35s, border-color .35s, box-shadow .35s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(37 35 31 / .12); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(.985); box-shadow: none; }
+.btn-outline { border-color: var(--atelier-ink); }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Editorial hero: image is allowed to breathe; the copy sits in its negative space. */
+.luxury-hero { min-height: clamp(40rem, 70vw, 58rem); background: #d8cbb8; isolation: isolate; }
+.luxury-hero::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(243 239 231 / .74) 0%, rgb(243 239 231 / .36) 34%, transparent 64%), linear-gradient(0deg, rgb(37 35 31 / .08), transparent 30%); }
+.luxury-hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 72% 50%; filter: saturate(.82) contrast(1.02); transform-origin: 70% 50%; animation: atelier-image-arrive 1.6s var(--atelier-ease) both; }
+.luxury-hero-content { z-index: 2; background: transparent; color: var(--atelier-ink); }
+.luxury-hero-content > div { text-shadow: none; }
+.luxury-hero-content > div > div:first-child { max-width: min(45vw, 37rem); }
+.luxury-hero-title { max-width: 9ch; font-family: var(--atelier-serif); font-size: clamp(3.5rem, 7vw, 7.4rem); line-height: .83; letter-spacing: -.055em; font-weight: 400; animation: atelier-title-arrive 1.05s .12s var(--atelier-ease) both; }
+.luxury-hero-title::after { width: 5.2rem; height: 1px; margin-top: clamp(1.5rem, 3vw, 2.5rem); background: var(--atelier-brass); animation: atelier-rule-arrive 1s .75s var(--atelier-ease) both; }
+.luxury-hero-content p { max-width: 25rem; margin-top: 1.65rem; color: #4c4941; font-size: clamp(.95rem, 1.1vw, 1.1rem); line-height: 1.8; animation: atelier-copy-arrive .9s .38s var(--atelier-ease) both; }
+.luxury-hero-content .btn { background: var(--atelier-ink); color: var(--atelier-paper); border-color: var(--atelier-ink); box-shadow: 0 12px 30px rgb(37 35 31 / .13); }
+.luxury-hero-content .btn:hover { background: var(--atelier-sage); border-color: var(--atelier-sage); }
+.luxury-hero-content .link { color: var(--atelier-ink); text-decoration-color: var(--atelier-brass); }
+.luxury-hero-content > div > div:last-child { animation: atelier-copy-arrive .9s .55s var(--atelier-ease) both; }
+.luxury-hero::after { content: "FEEL THE NOTES  ·  DISCOVER THE UNSEEN"; position: absolute; z-index: 2; right: clamp(1.25rem, 4vw, 4rem); bottom: 1.8rem; color: rgb(37 35 31 / .65); font-size: .58rem; letter-spacing: .22em; writing-mode: vertical-rl; }
+@keyframes atelier-image-arrive { from { opacity: .6; transform: scale(1.09); } to { opacity: 1; transform: scale(1); } }
+@keyframes atelier-title-arrive { from { opacity: 0; transform: translate3d(0, 30px, 0); filter: blur(6px); } to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); } }
+@keyframes atelier-copy-arrive { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes atelier-rule-arrive { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Signature effect: a very slow scroll-linked depth shift, with static fallback. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .luxury-hero-image { animation: atelier-image-parallax linear both; animation-timeline: scroll(root block); animation-range: 0 75vh; }
+    @keyframes atelier-image-parallax { from { transform: scale(1.045) translateY(0); } to { transform: scale(1.12) translateY(4.5%); } }
+  }
+}
+
+/* Scroll reveal uses an observer; no-JS and reduced-motion visitors see everything. */
+@media (prefers-reduced-motion: no-preference) {
+  .atelier-motion-ready main section:not(.luxury-hero) { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .8s var(--atelier-ease), transform .9s var(--atelier-ease); }
+  .atelier-motion-ready main section.atelier-in-view { opacity: 1; transform: none; }
+  .atelier-motion-ready main section.atelier-in-view > * { animation: atelier-child-in .75s var(--atelier-ease) both; }
+  .atelier-motion-ready main section.atelier-in-view > *:nth-child(2) { animation-delay: .08s; }
+  .atelier-motion-ready main section.atelier-in-view > *:nth-child(3) { animation-delay: .15s; }
+  .atelier-motion-ready main section.atelier-in-view > *:nth-child(4) { animation-delay: .22s; }
+  @keyframes atelier-child-in { from { opacity: .55; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+/* Product presentation: gallery-like imagery, no boxed tiles. */
+.luxury-product-card { isolation: isolate; }
+.luxury-product-card > div:first-child { background: #e9e3d9; }
+.luxury-product-card .luxury-product-image { transition: transform 1.1s var(--atelier-ease), filter .8s ease; }
+.luxury-product-card h3 { font-family: var(--atelier-serif); font-weight: 400; letter-spacing: -.025em; }
+.luxury-product-card > div.pt-4 { padding-top: 1.15rem; }
+.luxury-product-card > div.pt-4 > p:first-child { text-transform: uppercase; letter-spacing: .13em; font-size: .64rem; }
+.luxury-product-card > div.pt-4 > p:last-child { font-size: .85rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .luxury-product-card:hover .luxury-product-image { transform: scale(1.055); filter: saturate(1.04); }
+  .luxury-product-card:hover h3 { color: var(--atelier-sage); }
+}
+
+/* Category/editorial rhythm and large quiet surfaces. */
+main section[aria-labelledby="cats"] { padding-top: clamp(4.5rem, 9vw, 9rem); }
+main section[aria-labelledby="cats"] h2,
+main section[aria-labelledby="best"] h2,
+.luxury-editorial h2,
+.luxury-promo h2 { letter-spacing: -.045em; }
+main section[aria-labelledby="cats"] a > span:first-child { background: var(--atelier-stone); }
+main section[aria-labelledby="cats"] a img { transition: transform 1.3s var(--atelier-ease), filter .8s ease; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  main section[aria-labelledby="cats"] a:hover img { transform: scale(1.045); filter: saturate(1.08); }
+}
+.luxury-editorial { background: #282820 !important; }
+.luxury-editorial h2 { max-width: 10ch; }
+.luxury-promo { background: #d9c8ae !important; }
+.luxury-promo .btn { background: var(--atelier-ink); color: var(--atelier-paper); }
+
+/* Forms, panels, tables and content pages inherit the same atelier material language. */
+input.field, .field, textarea.field, select.field { border-color: #bdb4a6; background: #faf8f3; transition: border-color .25s, box-shadow .25s, background-color .25s; }
+input.field:focus, .field:focus, textarea.field:focus, select.field:focus { border-color: var(--atelier-sage); box-shadow: 0 0 0 3px rgb(133 129 107 / .13); }
+.prose { line-height: 1.8; }
+.prose h2, .prose h3 { color: var(--atelier-ink); }
+.sheet { background: var(--atelier-paper); }
+::selection { background: #c9b99f; color: var(--atelier-ink); }
+
+/* Small screens: typography and hero image are art-directed, never squeezed. */
+@media (max-width: 47.999rem) {
+  .luxury-hero { min-height: min(52rem, calc(100svh - 6rem)); height: min(52rem, calc(100svh - 6rem)); }
+  .luxury-hero::before { background: linear-gradient(180deg, rgb(243 239 231 / .94) 0%, rgb(243 239 231 / .72) 28%, rgb(243 239 231 / .04) 66%, rgb(37 35 31 / .06) 100%); }
+  .luxury-hero-image { object-position: 52% 100%; }
+  .luxury-hero-content > div { justify-content: flex-start; padding-top: clamp(2.5rem, 10vh, 5rem); padding-bottom: 2rem; }
+  .luxury-hero-content > div > div:first-child { max-width: 92%; }
+  .luxury-hero-title { max-width: 8ch; font-size: clamp(3.2rem, 14vw, 5.2rem); line-height: .84; }
+  .luxury-hero-content p { max-width: 19rem; margin-top: 1.15rem; font-size: .9rem; line-height: 1.65; }
+  .luxury-hero-content > div > div:last-child { margin-top: auto; }
+  .luxury-hero::after { right: .85rem; bottom: 1.2rem; font-size: .48rem; }
+  .wrap { padding-inline: 1.1rem; }
+  .section { padding-block: 4.25rem; }
+  .luxury-editorial .wrap { padding-block: 4.5rem; }
+}
+@media (max-width: 374px) {
+  .luxury-hero-title { font-size: 3rem; }
+  .wrap { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luxury-hero-image, .luxury-hero-title, .luxury-hero-title::after, .luxury-hero-content p, .luxury-hero-content > div > div:last-child { animation: none !important; }
+  .atelier-motion-ready main section:not(.luxury-hero) { opacity: 1 !important; transform: none !important; }
+}
+@media (min-width: 48rem) {
+  .luxury-hero-content::before {
+    content: ""; position: absolute; pointer-events: none; right: 7%; top: 8%; width: min(39vw, 37rem); height: min(72%, 42rem);
+    border: 1px solid rgb(177 139 94 / .42); border-radius: 50%; transform: rotate(21deg);
+    box-shadow: 0 0 0 1.4rem rgb(177 139 94 / .035), 0 0 0 3.2rem rgb(177 139 94 / .025);
+    animation: atelier-orbit 24s linear infinite;
+  }
+  @keyframes atelier-orbit { to { transform: rotate(381deg); } }
+}
+@media (prefers-reduced-motion: reduce) { .luxury-hero-content::before { animation: none !important; } }
+
+/* Cross-page polish for the catalogue and product detail experience. */
+.luxury-hero picture { position: absolute; inset: 0; display: block; overflow: hidden; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .luxury-hero picture { animation: atelier-picture-drift linear both; animation-timeline: scroll(root block); animation-range: 0 75vh; }
+    @keyframes atelier-picture-drift { from { transform: translateY(0); } to { transform: translateY(3.5%); } }
+  }
+}
+.luxury-hero-image { animation: atelier-image-arrive 1.6s var(--atelier-ease) both; }
+footer.on-dark { background: #303128; }
+footer.on-dark .border-charcoal { border-color: rgb(243 239 231 / .16); }
+footer.on-dark .text-ivory { color: #f3efe7; }
+footer.on-dark .text-\[\#d6cdc0\] { color: #ded8cb; }
+
+/* Product detail: a calm, museum-like presentation with a confident purchase panel. */
+main .wrap > .lg\:sticky { padding-top: .5rem; }
+main .wrap > .lg\:sticky h1 { font-family: var(--atelier-serif); font-size: clamp(3.2rem, 5.5vw, 5.6rem); line-height: .88; letter-spacing: -.05em; }
+main .wrap > .lg\:sticky .font-serif.italic { color: #5c594f; font-size: 1.35rem; line-height: 1.45; }
+main .wrap > .lg\:sticky details { border-color: var(--atelier-line); }
+main .wrap > .lg\:sticky details summary { letter-spacing: .015em; }
+main .wrap > .lg\:sticky details summary:hover { color: var(--atelier-sage); }
+main section[aria-labelledby="notes"] { background: #e8e2d7; }
+main section[aria-labelledby="notes"] ol li { border-color: var(--atelier-sage); }
+main section[aria-labelledby="notes"] ol li > span { background: var(--atelier-brass); }
+
+/* Listing controls and filter chips feel like printed labels, not app widgets. */
+main input[type="checkbox"], main input[type="radio"] { accent-color: var(--atelier-sage); }
+main button[aria-pressed="true"], main [data-state="active"] { border-color: var(--atelier-sage); }
+main a:hover { text-decoration-color: var(--atelier-brass); }
+main :where(button, a, input, select, textarea):focus-visible { outline-color: var(--atelier-sage); outline-offset: 3px; }
+
+@media (max-width: 47.999rem) {
+  .luxury-hero picture { inset: 0; }
+  .luxury-hero-content::before { display: none; }
+  main .wrap > .lg\:sticky h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luxury-hero picture { animation: none !important; }
+}

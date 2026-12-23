@@ -1,0 +1,6 @@
+import { expect, type Page } from "@playwright/test";
+export async function quiet(p: Page) { await p.context().addCookies(["3100", "3101"].map((x) => ({ name: "feel_consent", value: encodeURIComponent(JSON.stringify({ v: 1, analytics: false, marketing: false })), url: `http://localhost:${x}` }))); }
+export const drawer = (p: Page) => p.locator("dialog[open]");
+export async function addToBag(p: Page, slug: string, base = "") { await p.goto(`${base}/en/product/${slug}`); await p.getByRole("button", { name: "Add to bag", exact: true }).click(); await expect(drawer(p).getByRole("link", { name: "Check out" })).toBeVisible(); }
+export async function fillAddress(p: Page, over: Record<string, string> = {}) { const v = { firstName: "Eva", lastName: "Peeters", email: "eva@example.be", phone: "+32 470 12 34 56", street: "Meir", houseNumber: "12", postalCode: "2000", city: "Antwerpen", ...over }; for (const [k, x] of Object.entries(v)) await p.locator(`#${k}`).fill(x); await p.locator("#terms").check(); }
+export async function adminLogin(p: Page, base = "") { await p.goto(`${base}/admin/login`); await p.getByLabel("Email").fill("owner@example.com"); await p.getByLabel("Password").fill("e2e-only-password-1"); await p.getByRole("button", { name: "Log in" }).click(); await expect(p.getByRole("heading", { name: "Overview" })).toBeVisible(); }

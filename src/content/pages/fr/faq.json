@@ -1,0 +1,30 @@
+[
+  {
+    "q": "Les parfums de ce site sont-ils réellement en vente ?",
+    "a": "Non. Il s’agit d’une boutique de démonstration avec des marques et produits fictifs. Rien n’est livré."
+  },
+  {
+    "q": "Quelle est la différence entre eau de toilette, eau de parfum et extrait ?",
+    "a": "Surtout la concentration en matières odorantes. L’eau de toilette est légère et fraîche, l’eau de parfum plus ample et plus tenace, l’extrait est le plus concentré et reste près de la peau."
+  },
+  {
+    "q": "Comment choisir un parfum sans le sentir ?",
+    "a": "Partez d’une émotion, comme serein ou audacieux, puis regardez les notes de cœur et de fond : ce sont celles que vous porterez le plus longtemps. En cas de doute, prenez le plus petit flacon."
+  },
+  {
+    "q": "Comment conserver un parfum ?",
+    "a": "Dans un endroit frais et sombre, de préférence dans son étui. La lumière et la chaleur altèrent le parfum ; évitez donc la salle de bains."
+  },
+  {
+    "q": "Comment puis-je payer ?",
+    "a": "Dès que le prestataire de paiement est configuré, vous pouvez choisir Bancontact, Visa, Mastercard, PayPal, Apple Pay ou Google Pay."
+  },
+  {
+    "q": "Puis-je renvoyer ma commande ?",
+    "a": "Oui. Vous disposez de {days} jours après réception. Le lien pour renoncer au contrat figure au bas de chaque page."
+  },
+  {
+    "q": "Dois-je créer un compte ?",
+    "a": "Non, vous pouvez commander sans compte. Un compte vous permet de retrouver vos commandes."
+  }
+]

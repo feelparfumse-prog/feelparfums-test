@@ -1,0 +1,30 @@
+[
+  {
+    "q": "Zijn de parfums op deze website echt te koop?",
+    "a": "Nee. Dit is een demonstratiewinkel met fictieve merken en producten. Er wordt niets geleverd."
+  },
+  {
+    "q": "Wat is het verschil tussen eau de toilette, eau de parfum en extrait?",
+    "a": "Vooral de concentratie aan geurstoffen. Eau de toilette is licht en fris, eau de parfum is voller en blijft langer, extrait is het meest geconcentreerd en blijft dicht op de huid."
+  },
+  {
+    "q": "Hoe kies ik een geur zonder te ruiken?",
+    "a": "Begin bij een gevoel, zoals kalm of gedurfd, en kijk daarna naar de hart- en basisnoten. Die draag je het langst. Twijfel je, kies dan de kleinste flacon."
+  },
+  {
+    "q": "Hoe bewaar ik parfum?",
+    "a": "Op een koele, donkere plek, liefst in de doos. Licht en warmte veranderen de geur, een badkamer is dus geen goede plaats."
+  },
+  {
+    "q": "Hoe kan ik betalen?",
+    "a": "Zodra de betaalprovider is ingesteld, kun je kiezen uit Bancontact, Visa, Mastercard, PayPal, Apple Pay en Google Pay."
+  },
+  {
+    "q": "Kan ik mijn bestelling terugsturen?",
+    "a": "Ja. Je hebt {days} dagen bedenktijd na ontvangst. Onderaan elke pagina vind je de knop om de overeenkomst te herroepen."
+  },
+  {
+    "q": "Moet ik een account maken?",
+    "a": "Nee, bestellen kan ook zonder account. Met een account vind je je bestellingen terug."
+  }
+]

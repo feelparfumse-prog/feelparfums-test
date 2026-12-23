@@ -1,0 +1,15 @@
+import type { SVGProps } from "react";
+const I = ({ children, ...p }: SVGProps<SVGSVGElement>) => <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>{children}</svg>;
+type P = SVGProps<SVGSVGElement>;
+export const SearchIcon = (p: P) => <I {...p}><circle cx="8.8" cy="8.8" r="5.8" /><path d="m13.2 13.2 4.3 4.3" /></I>;
+export const UserIcon = (p: P) => <I {...p}><circle cx="10" cy="6.4" r="3.4" /><path d="M3.4 17.4c.7-3.6 3.3-5.4 6.6-5.4s5.9 1.8 6.6 5.4" /></I>;
+export const HeartIcon = ({ filled, ...p }: P & { filled?: boolean }) => <I {...p}><path fill={filled ? "currentColor" : "none"} d="M10 16.8S2.7 12.6 2.7 7.4a3.9 3.9 0 0 1 7.3-1.9 3.9 3.9 0 0 1 7.3 1.9c0 5.2-7.3 9.4-7.3 9.4Z" /></I>;
+export const BagIcon = (p: P) => <I {...p}><path d="M3.8 6.6h12.4l.9 10.9H2.9L3.8 6.6Z" /><path d="M6.9 8.6V5.4a3.1 3.1 0 0 1 6.2 0v3.2" /></I>;
+export const MenuIcon = (p: P) => <I {...p}><path d="M2.5 7h15M2.5 13h15" /></I>;
+export const CloseIcon = (p: P) => <I {...p}><path d="m4.5 4.5 11 11M15.5 4.5l-11 11" /></I>;
+export const PlusIcon = (p: P) => <I {...p}><path d="M10 4v12M4 10h12" /></I>;
+export const MinusIcon = (p: P) => <I {...p}><path d="M4 10h12" /></I>;
+export const CheckIcon = (p: P) => <I {...p}><path d="m4 10.5 4 4 8-9" /></I>;
+export const ChevronIcon = (p: P) => <I {...p}><path d="m5 7.5 5 5 5-5" /></I>;
+export const ArrowIcon = ({ left, ...p }: P & { left?: boolean }) => <I {...p}>{left ? <path d="M17 10H3m5-5-5 5 5 5" /> : <path d="M3 10h14m-5-5 5 5-5 5" />}</I>;
+export const FilterIcon = (p: P) => <I {...p}><path d="M2.5 6h9M15.5 6h2M2.5 14h2M8.5 14h9" /><circle cx="13.5" cy="6" r="2" /><circle cx="6.5" cy="14" r="2" /></I>;
