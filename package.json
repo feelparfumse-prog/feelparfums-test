@@ -1,50 +1,15 @@
 {
-  "name": "feel-parfums",
+  "name": "feel-parfums-store",
   "version": "1.0.0",
+  "private": true,
+  "description": "Feel Parfums multilingual perfume storefront starter",
   "scripts": {
-    "test": "vitest run",
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test",
-    "db:generate": "drizzle-kit generate",
-    "db:setup": "tsx --env-file-if-exists=.env.local src/db/setup.ts",
-    "icons": "node scripts/icons.cjs",
-    "db:check": "tsx --env-file-if-exists=.env.local src/db/check.ts"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.6.4",
-    "drizzle-orm": "^0.45.4",
-    "marked": "^18.4.4",
-    "next": "^16.5.3",
-    "next-intl": "^4.17.5",
-    "postgres": "^4.3.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "server-only": "^0.0.1",
-    "sharp": "^0.35.6",
-    "stripe": "^23.4.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.1",
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22.20.8",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "drizzle-kit": "^0.31.11",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
-    "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
-  },
-  "private": "true",
-  "engines": {
-    "node": ">=20.9"
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "stripe": "^17.5.0"
   }
 }

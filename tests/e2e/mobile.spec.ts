@@ -1,7 +1,0 @@
-import { expect, test } from "@playwright/test";
-import { addToBag, drawer, quiet } from "./helpers";
-test.beforeEach(async ({ page }) => quiet(page));
-test("menu opens, navigates and closes", async ({ page }) => { await page.goto("/en"); await page.getByRole("button", { name: "Menu" }).click(); await drawer(page).getByRole("link", { name: "Women" }).click(); await expect(page).toHaveURL(/collections\/women/); await expect(drawer(page)).toHaveCount(0); });
-test("filters open in a sheet and apply", async ({ page }) => { await page.goto("/en/shop"); await page.getByRole("button", { name: "Filters" }).click(); await drawer(page).getByLabel(/^Bold/).check(); await drawer(page).getByRole("button", { name: "Show 5 fragrances" }).click(); await expect(page.locator("main article")).toHaveCount(5); });
-test("cart to checkout", async ({ page }) => { await addToBag(page, "cedar-room"); await drawer(page).getByRole("link", { name: "Check out" }).click(); await expect(page.locator("h1")).toHaveText("Checkout"); });
-for (const width of [320, 390, 768, 1024, 1920]) test(`no sideways scrolling at ${width}px`, async ({ page }) => { test.setTimeout(120_000); await page.setViewportSize({ width, height: 900 }); for (const p of ["/nl", "/fr/shop", "/nl/product/figue-dombre", "/fr/checkout", "/nl/privacy", "/fr/withdraw", "/fr/about", "/nl/account", "/en/contact"]) { await page.goto(p); expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${p} at ${width}`).toBeLessThanOrEqual(0); } });
