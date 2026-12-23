@@ -1,12 +1,11 @@
 {
   "name": "feel-parfums-store",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "private": true,
-  "description": "Feel Parfums storefront — static frontend with serverless Stripe checkout",
+  "description": "Feel Parfums multilingual perfume storefront starter",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js",
-    "build": "echo Static storefront: no compilation required"
+    "dev": "node --watch server.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

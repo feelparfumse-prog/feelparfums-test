@@ -1,0 +1,6 @@
+# Unfinished Next.js sources: not part of the deployed site
+src
+design
+tests
+server.js
+*.md
